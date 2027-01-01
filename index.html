@@ -1,6 +1,42 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GLLBM360JR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GLLBM360JR');
+
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest ? event.target.closest('a[href]') : null;
+        if (!link) return;
+
+        var url;
+        try {
+          url = new URL(link.href);
+        } catch (error) {
+          return;
+        }
+
+        var eventName = null;
+        if (url.hostname === 'wa.me' && url.pathname.indexOf('/5516981442806') === 0) {
+          eventName = 'click_whatsapp_mentoria';
+        } else if (url.hostname === 'hotm.io' && url.pathname === '/kitprecandidato2028') {
+          eventName = 'click_kit';
+        } else if (url.hostname === 'hotm.io' && url.pathname === '/campeaodevotos') {
+          eventName = 'click_campeao';
+        }
+
+        if (eventName) {
+          gtag('event', eventName, {
+            link_url: link.href,
+            link_text: (link.textContent || '').replace(/\s+/g, ' ').trim()
+          });
+        }
+      });
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
