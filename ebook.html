@@ -170,6 +170,7 @@
       .form-privacy { font-size: .88rem; color: var(--muted); margin: 14px 0 0; text-align: center; }
       .result { display: none; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 22px; }
       .result.show { display: block; }
+      .result.send-error strong { color: var(--coral); }
       .result strong { display: block; font-size: 1.2rem; color: var(--navy); margin-bottom: 8px; }
       .result p { margin: 0 0 16px; color: var(--muted); }
       .result .btn { margin-bottom: 12px; }
@@ -264,18 +265,24 @@
 
           <label class="consent" id="consentLabel" for="consentimento">
             <input id="consentimento" name="consentimento" type="checkbox" required />
-            <span>Autorizo o contato de Paulo Ricardo Bomfim e sua equipe por WhatsApp para envio do e-book e de conteúdos relacionados à série Cabeça Fria, conforme a LGPD. Posso cancelar o recebimento a qualquer momento.</span>
+            <span>Autorizo o contato de Paulo Ricardo Bomfim e sua equipe por WhatsApp e e-mail para envio do e-book e de conteúdos relacionados à série Cabeça Fria, conforme a LGPD. Posso cancelar o recebimento a qualquer momento.</span>
           </label>
           <p class="consent-error" id="consentError">É preciso autorizar o contato para receber o e-book.</p>
 
-          <button type="submit" class="btn btn-coral">Enviar e liberar o e-book</button>
-          <p class="form-privacy">Seus dados são usados só para o envio do material e conteúdos relacionados. Nada de spam, nada de repasse a terceiros.</p>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn-coral" id="submitLead">Enviar e liberar o e-book</button>
+          <p class="form-privacy">Ao enviar, seus dados são registrados para a equipe liberar o material e entrar em contato. Nada de spam, nada de repasse a terceiros.</p>
 
           <div class="result" id="formResult" role="status" aria-live="polite">
-            <strong>Pronto! Seu e-book está liberado.</strong>
-            <p>Abrimos o WhatsApp com seus dados já preenchidos: toque em <strong>enviar</strong> por lá para concluir. Depois, baixe o material aqui:</p>
+            <strong>Dados recebidos! Seu e-book está liberado.</strong>
+            <p>Seu registro foi confirmado. Baixe o material aqui. Se quiser falar com a equipe, chame no WhatsApp:</p>
             <a class="btn btn-navy" id="downloadEbook" href="/ebook-cabeca-fria-no-mandato.pdf" download>Baixar o e-book agora</a>
-            <a class="btn btn-whats" id="sendByWhats" href="https://wa.me/5516981442806" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+            <a class="btn btn-whats" id="sendByWhats" href="https://wa.me/5516981442806" target="_blank" rel="noopener">Falar no WhatsApp (opcional)</a>
+          </div>
+
+          <div class="result send-error" id="formSendError" role="alert">
+            <strong>Não conseguimos registrar seus dados agora.</strong>
+            <p>Confira sua conexão e toque em <strong>Enviar e liberar o e-book</strong> de novo. Se continuar falhando, chame a equipe no WhatsApp <a href="https://wa.me/5516981442806" target="_blank" rel="noopener">(16) 98144-2806</a> que a gente resolve.</p>
           </div>
         </form>
       </section>
@@ -289,9 +296,9 @@
 
     <script>
       (function () {
-        // Captação do e-book (site estático, sem backend): valida os dados,
-        // abre o WhatsApp da mentoria com a mensagem já preenchida (é lá que
-        // o lead chega e a conversa começa) e libera o download na mesma tela.
+        // Captação do e-book: valida os dados, REGISTRA o lead por e-mail
+        // (FlowForm -> grupopovus@gmail.com) e só libera o download depois
+        // da confirmação do registro. Sem confirmação, sem download.
         // Nada é guardado na página (sem localStorage). Nenhum dado pessoal
         // vai para o Analytics — só cargo, UF e origem da visita.
         var form = document.getElementById('leadForm');
@@ -425,6 +432,8 @@
 
         form.addEventListener('submit', function (event) {
           event.preventDefault();
+          var submitBtnGuard = document.getElementById('submitLead');
+          if (submitBtnGuard && submitBtnGuard.disabled) return;
           result.classList.remove('show');
 
           var nome = document.getElementById('nome').value.trim();
@@ -464,33 +473,92 @@
             return;
           }
 
-          var de = origem();
-          var msg = 'Olá, Paulo. Quero baixar o e-book gratuito "Cabeça Fria no Mandato".\n\n' +
+          // Registro do lead ANTES de liberar o download (correção de
+          // Paulo, 02/01/2027: o objetivo é conseguir o dado).
+          // POST para o FlowForm (modo genérico, sem cadastro nem
+          // ativação), que envia o lead por e-mail para
+          // grupopovus@gmail.com e responde {"success":true}.
+          // O download só aparece depois dessa confirmação.
+          // Falha de rede ou resposta sem sucesso: nada é liberado.
+          var de = origemCaptacao() === 'direto' ? '' : origemCaptacao();
+          var whatsMsg = 'Olá, Paulo. Baixei o e-book gratuito "Cabeça Fria no Mandato" e quero falar sobre a mentoria.\n\n' +
             'Nome: ' + nome + '\n' +
             'Cidade/UF: ' + cidade + '/' + uf + '\n' +
-            'Cargo: ' + cargo + '\n' +
-            'WhatsApp: ' + whatsapp.value +
-            (de ? '\nOrigem: ' + de : '') +
-            '\n\nAutorizo o contato por WhatsApp para envio do e-book e de conteúdos da série Cabeça Fria (LGPD).';
-          var whatsUrl = 'https://wa.me/5516981442806?text=' + encodeURIComponent(msg);
-
+            'Você é: ' + cargo + '\n' +
+            'WhatsApp: ' + whatsapp.value;
+          var whatsUrl = 'https://wa.me/5516981442806?text=' + encodeURIComponent(whatsMsg);
           var whatsLink = document.getElementById('sendByWhats');
           if (whatsLink) whatsLink.href = whatsUrl;
 
-          if (typeof gtag === 'function') {
-            gtag('event', 'generate_lead', {
-              method: 'whatsapp',
-              cargo: cargo,
-              uf: uf,
-              origem: de || 'direto',
-              form_location: formLocation,
-              page: 'ebook'
-            });
+          var submitBtn = document.getElementById('submitLead');
+          var sendError = document.getElementById('formSendError');
+          if (sendError) sendError.classList.remove('show');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Registrando seus dados...';
           }
 
-          result.classList.add('show');
-          window.open(whatsUrl, '_blank', 'noopener');
-          result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          var payload = {
+            _subject: 'Novo lead e-book Cabeça Fria — ' + cargo + ' — ' + cidade + '/' + uf,
+            nome: nome,
+            cidade: cidade,
+            uf: uf,
+            cargo: cargo,
+            whatsapp: whatsapp.value,
+            origem: de || 'direto',
+            form_location: formLocation,
+            pagina: window.location.href.split('?')[0],
+            consentimento: 'Autorizo o contato de Paulo Ricardo Bomfim e sua equipe por WhatsApp e e-mail para envio do e-book e de conteúdos relacionados à série Cabeça Fria, conforme a LGPD.',
+            _gotcha: (form.querySelector('[name="_gotcha"]') || {}).value || ''
+          };
+
+          var controller = ('AbortController' in window) ? new AbortController() : null;
+          var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+          var fetchOpts = {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          };
+          if (controller) fetchOpts.signal = controller.signal;
+
+          fetch('https://flowform.to/grupopovus@gmail.com', fetchOpts)
+            .then(function (response) {
+              return response.json().catch(function () { return {}; }).then(function (data) {
+                if (!response.ok || data.success !== true) {
+                  throw new Error('registro nao confirmado');
+                }
+              });
+            })
+            .then(function () {
+              if (timer) clearTimeout(timer);
+              if (typeof gtag === 'function') {
+                gtag('event', 'generate_lead', {
+                  method: 'flowform_email',
+                  cargo: cargo,
+                  uf: uf,
+                  origem: de || 'direto',
+                  form_location: formLocation,
+                  page: formLocation === 'home' ? 'home' : 'ebook'
+                });
+              }
+              if (submitBtn) submitBtn.textContent = 'Dados registrados';
+              result.classList.add('show');
+              result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, function () {
+              if (timer) clearTimeout(timer);
+              trackFormEvent('form_error', {
+                invalid_fields: 'registro',
+                error_count: 1
+              });
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enviar e liberar o e-book';
+              }
+              if (sendError) {
+                sendError.classList.add('show');
+                sendError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            });
         });
 
         // Limpa o erro ao corrigir o campo.
