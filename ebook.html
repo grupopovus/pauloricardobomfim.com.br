@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GLLBM360JR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GLLBM360JR');
+
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest ? event.target.closest('a[href]') : null;
+        if (!link) return;
+
+        var url;
+        try {
+          url = new URL(link.href);
+        } catch (error) {
+          return;
+        }
+
+        var eventName = null;
+        if (url.pathname === '/ebook-cabeca-fria-no-mandato.pdf') {
+          eventName = 'click_ebook';
+        } else if (url.hostname === 'wa.me' && url.pathname.indexOf('/5516981442806') === 0) {
+          eventName = 'click_whatsapp_mentoria';
+        }
+
+        if (eventName) {
+          gtag('event', eventName, {
+            // Sem a query do wa.me: a mensagem pronta pode conter dados do lead.
+            link_url: url.hostname === 'wa.me' ? url.origin + url.pathname : link.href,
+            link_text: (link.textContent || '').replace(/\s+/g, ' ').trim(),
+            page: 'ebook'
+          });
+        }
+      });
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>E-book gratuito Cabeça Fria no Mandato — Paulo Ricardo Bomfim</title>
+    <meta name="description" content="Baixe grátis o e-book Cabeça Fria no Mandato: as decisões que derrubam um prefeito — e como tomar cada uma. Preencha nome, cidade, cargo e WhatsApp e baixe na hora." />
+    <link rel="canonical" href="https://pauloricardobomfim.com.br/ebook" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Paulo Ricardo Bomfim" />
+    <meta property="og:title" content="E-book gratuito: Cabeça Fria no Mandato" />
+    <meta property="og:description" content="As decisões que derrubam um prefeito — e como tomar cada uma. Material gratuito para prefeitos em mandato." />
+    <meta property="og:url" content="https://pauloricardobomfim.com.br/ebook" />
+    <meta property="og:image" content="https://pauloricardobomfim.com.br/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="E-book gratuito: Cabeça Fria no Mandato" />
+    <meta name="twitter:description" content="As decisões que derrubam um prefeito — e como tomar cada uma. Material gratuito para prefeitos em mandato." />
+    <meta name="twitter:image" content="https://pauloricardobomfim.com.br/og-image.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --navy: #0E2A4A;
+        --coral: #D6452B;
+        --yellow: #F2B705;
+        --ink: #17233b;
+        --muted: #4c5a73;
+        --line: #d9e1ee;
+        --bg: #ffffff;
+        --soft: #f4f7fc;
+        --error: #b3261e;
+        --whats: #128c4a;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .wrap { max-width: 620px; margin: 0 auto; padding: 36px 20px 56px; }
+      .seal {
+        display: inline-block;
+        background: var(--navy);
+        color: #fff;
+        font-family: "IBM Plex Mono", monospace;
+        font-weight: 600;
+        font-size: .8rem;
+        letter-spacing: .12em;
+        padding: 7px 16px;
+        border-radius: 999px;
+        margin-bottom: 22px;
+      }
+      .author { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+      .author img {
+        width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+        border: 3px solid var(--yellow); flex: none;
+      }
+      .author .name { font-weight: 900; color: var(--navy); font-size: 1.05rem; line-height: 1.25; }
+      .author .handle { color: var(--muted); font-size: .92rem; }
+      .author .handle a { color: inherit; text-decoration: none; }
+      h1 {
+        font-size: clamp(1.9rem, 6vw, 2.6rem);
+        font-weight: 900; line-height: 1.12; color: var(--navy);
+        margin: 0 0 12px;
+      }
+      h1 .hot { color: var(--coral); }
+      .lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 22px; }
+      .inside {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px 22px;
+        margin: 0 0 28px;
+      }
+      .inside h2 {
+        font-size: .85rem; font-family: "IBM Plex Mono", monospace;
+        letter-spacing: .1em; text-transform: uppercase; color: var(--navy);
+        margin: 0 0 12px;
+      }
+      .inside ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+      .inside li { padding-left: 30px; position: relative; font-size: 1rem; }
+      .inside li::before {
+        content: "✓"; position: absolute; left: 0; top: 0;
+        width: 20px; height: 20px; border-radius: 50%;
+        background: var(--navy); color: var(--yellow);
+        font-size: .8rem; font-weight: 900; line-height: 20px; text-align: center;
+      }
+      .form-card {
+        border: 2px solid var(--navy);
+        border-radius: 20px;
+        padding: 26px 24px;
+      }
+      .form-card h2 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 900; color: var(--navy); }
+      .form-sub { margin: 0 0 20px; color: var(--muted); }
+      .field { margin-bottom: 16px; }
+      .field-row { display: grid; grid-template-columns: 1fr 110px; gap: 14px; }
+      label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 6px; color: var(--navy); }
+      input, select {
+        width: 100%; padding: 14px; font-size: 1rem; font-family: inherit;
+        border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+      }
+      input:focus, select:focus { outline: 3px solid rgba(242,183,5,.55); border-color: var(--navy); }
+      .error { display: none; color: var(--error); font-size: .88rem; margin-top: 5px; font-weight: 600; }
+      .field.invalid input, .field.invalid select { border-color: var(--error); }
+      .field.invalid .error { display: block; }
+      .consent {
+        display: flex; gap: 10px; align-items: flex-start;
+        font-weight: 400; font-size: .92rem; color: var(--muted);
+        margin: 4px 0 6px; cursor: pointer;
+      }
+      .consent input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--navy); }
+      .consent.invalid { color: var(--error); }
+      .consent-error { display: none; color: var(--error); font-size: .88rem; font-weight: 600; margin: 0 0 10px; }
+      .consent-error.show { display: block; }
+      .btn {
+        display: block; width: 100%; text-align: center; text-decoration: none;
+        border: 0; cursor: pointer; font-family: inherit;
+        padding: 18px 20px; border-radius: 14px;
+        font-weight: 900; font-size: 1.08rem; line-height: 1.3;
+        transition: transform .12s ease, filter .12s ease;
+      }
+      .btn:active { transform: scale(.99); }
+      .btn-coral { background: var(--coral); color: #fff; }
+      .btn-whats { background: var(--whats); color: #fff; }
+      .btn-navy { background: var(--navy); color: #fff; }
+      @media (hover: hover) { .btn:hover { filter: brightness(1.07); } }
+      .form-privacy { font-size: .88rem; color: var(--muted); margin: 14px 0 0; text-align: center; }
+      .result { display: none; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 22px; }
+      .result.show { display: block; }
+      .result strong { display: block; font-size: 1.2rem; color: var(--navy); margin-bottom: 8px; }
+      .result p { margin: 0 0 16px; color: var(--muted); }
+      .result .btn { margin-bottom: 12px; }
+      .quote {
+        margin: 34px 0 0; text-align: center; font-style: italic;
+        font-weight: 700; color: var(--navy); font-size: 1.02rem;
+      }
+      .quote .hot { color: var(--coral); }
+      footer { margin-top: 18px; text-align: center; font-size: .88rem; color: var(--muted); }
+      footer a { color: var(--muted); }
+      @media (max-width: 420px) {
+        .wrap { padding: 28px 16px 48px; }
+        .form-card { padding: 22px 18px; }
+        .field-row { grid-template-columns: 1fr 96px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <span class="seal">CABEÇA FRIA</span>
+
+      <div class="author">
+        <img src="/paulo-ricardo-bomfim.jpg" alt="Paulo Ricardo Bomfim" width="72" height="72" />
+        <div>
+          <div class="name">Paulo Ricardo Bomfim</div>
+          <div class="handle"><a href="https://www.instagram.com/pauloricardobomfim" target="_blank" rel="noopener">@pauloricardobomfim</a> · Consultor em campanhas eleitorais</div>
+        </div>
+      </div>
+
+      <h1>Prefeito não perde o mandato por falta de obra. Perde numa decisão de <span class="hot">cabeça quente</span>.</h1>
+      <p class="lead">Baixe grátis o e-book <strong>Cabeça Fria no Mandato</strong> — as decisões que derrubam um prefeito, e como tomar cada uma. Leitura de 20 minutos, direto ao ponto.</p>
+
+      <section class="inside" aria-labelledby="dentro-titulo">
+        <h2 id="dentro-titulo">O que tem dentro</h2>
+        <ul>
+          <li>O protocolo Cabeça Fria: regra das 24 horas, fato × interpretação × emoção e conselho de decisão.</li>
+          <li>As seis situações que mais derrubam um prefeito: Câmara, fala que vira manchete, secretariado, aliado que cobra, crise e fake news, e família.</li>
+          <li>Um checklist de uma página para deixar na sua mesa, antes de qualquer decisão difícil.</li>
+        </ul>
+      </section>
+
+      <section class="form-card" aria-labelledby="form-titulo">
+        <h2 id="form-titulo">Receber o e-book gratuito</h2>
+        <p class="form-sub">Preencha os dados abaixo e baixe na hora. Leva menos de um minuto.</p>
+
+        <form id="leadForm" novalidate>
+          <div class="field" data-field="nome">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required />
+            <span class="error">Informe seu nome completo.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field" data-field="cidade">
+              <label for="cidade">Cidade</label>
+              <input id="cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Sua cidade" required />
+              <span class="error">Informe sua cidade.</span>
+            </div>
+            <div class="field" data-field="uf">
+              <label for="uf">UF</label>
+              <select id="uf" name="uf" required>
+                <option value="">—</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                <option>SP</option><option>SE</option><option>TO</option>
+              </select>
+              <span class="error">Selecione a UF.</span>
+            </div>
+          </div>
+
+          <div class="field" data-field="cargo">
+            <label for="cargo">Cargo</label>
+            <select id="cargo" name="cargo" required>
+              <option value="">Selecione seu cargo</option>
+              <option>Prefeito(a) em mandato</option>
+              <option>Vice-prefeito(a)</option>
+              <option>Vereador(a)</option>
+              <option>Pré-candidato(a)</option>
+              <option>Equipe de gabinete</option>
+              <option>Outro</option>
+            </select>
+            <span class="error">Selecione seu cargo.</span>
+          </div>
+
+          <div class="field" data-field="whatsapp">
+            <label for="whatsapp">WhatsApp (com DDD)</label>
+            <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required />
+            <span class="error">Informe um WhatsApp válido com DDD.</span>
+          </div>
+
+          <label class="consent" id="consentLabel" for="consentimento">
+            <input id="consentimento" name="consentimento" type="checkbox" required />
+            <span>Autorizo o contato de Paulo Ricardo Bomfim e sua equipe por WhatsApp para envio do e-book e de conteúdos relacionados à série Cabeça Fria, conforme a LGPD. Posso cancelar o recebimento a qualquer momento.</span>
+          </label>
+          <p class="consent-error" id="consentError">É preciso autorizar o contato para receber o e-book.</p>
+
+          <button type="submit" class="btn btn-coral">Enviar e liberar o e-book</button>
+          <p class="form-privacy">Seus dados são usados só para o envio do material e conteúdos relacionados. Nada de spam, nada de repasse a terceiros.</p>
+
+          <div class="result" id="formResult" role="status" aria-live="polite">
+            <strong>Pronto! Seu e-book está liberado.</strong>
+            <p>Abrimos o WhatsApp com seus dados já preenchidos: toque em <strong>enviar</strong> por lá para concluir. Depois, baixe o material aqui:</p>
+            <a class="btn btn-navy" id="downloadEbook" href="/ebook-cabeca-fria-no-mandato.pdf" download>Baixar o e-book agora</a>
+            <a class="btn btn-whats" id="sendByWhats" href="https://wa.me/5516981442806" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+          </div>
+        </form>
+      </section>
+
+      <p class="quote">“Quem decide no <span class="hot">impulso</span>, paga na urna.”</p>
+      <footer>
+        <a href="https://pauloricardobomfim.com.br/">pauloricardobomfim.com.br</a> ·
+        <a href="mailto:contato@pauloricardobomfim.com.br">contato@pauloricardobomfim.com.br</a>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        // Captação do e-book (site estático, sem backend): valida os dados,
+        // abre o WhatsApp da mentoria com a mensagem já preenchida (é lá que
+        // o lead chega e a conversa começa) e libera o download na mesma tela.
+        // Nada é guardado na página (sem localStorage). Nenhum dado pessoal
+        // vai para o Analytics — só cargo, UF e origem da visita.
+        var form = document.getElementById('leadForm');
+        if (!form) return;
+
+        var result = document.getElementById('formResult');
+        var consent = document.getElementById('consentimento');
+        var consentLabel = document.getElementById('consentLabel');
+        var consentError = document.getElementById('consentError');
+        var whatsapp = document.getElementById('whatsapp');
+
+        // Medição do funil de captação no GA4. Só nomes de campos e
+        // categorias (cargo/UF) são enviados; nenhum dado digitado pela
+        // pessoa (nome, cidade ou WhatsApp) vai para o Analytics.
+        var formLocation = 'ebook_page';
+        var formStarted = false;
+        var completedFields = {};
+
+        function origemCaptacao() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var partes = [];
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (chave) {
+              var valor = params.get(chave);
+              if (valor) partes.push(valor);
+            });
+            return partes.join(' / ') || 'direto';
+          } catch (error) {
+            return 'direto';
+          }
+        }
+
+        function trackFormEvent(eventName, params) {
+          if (typeof gtag !== 'function') return;
+          var payload = {
+            form_name: 'ebook_cabeca_fria',
+            form_location: formLocation,
+            origem: origemCaptacao()
+          };
+          Object.keys(params || {}).forEach(function (key) {
+            payload[key] = params[key];
+          });
+          gtag('event', eventName, payload);
+        }
+
+        function trackFormStart(target) {
+          if (formStarted || !target || !target.name) return;
+          if (['nome', 'cidade', 'uf', 'cargo', 'whatsapp', 'consentimento'].indexOf(target.name) === -1) return;
+          formStarted = true;
+          trackFormEvent('form_start', { first_field: target.name });
+        }
+
+        function fieldIsComplete(name) {
+          var el = document.getElementById(name);
+          if (!el) return false;
+          if (name === 'nome') return el.value.trim().split(/\s+/).filter(Boolean).length >= 2;
+          if (name === 'cidade') return el.value.trim().length >= 2;
+          if (name === 'whatsapp') return el.value.replace(/\D/g, '').length >= 10;
+          return !!el.value;
+        }
+
+        function trackFieldComplete(name) {
+          if (completedFields[name] || !fieldIsComplete(name)) return;
+          completedFields[name] = true;
+          var params = { field_name: name };
+          if (name === 'uf' || name === 'cargo') {
+            params.field_value = document.getElementById(name).value;
+          }
+          trackFormEvent('form_field_complete', params);
+        }
+
+        function trackCompletedFields() {
+          ['nome', 'cidade', 'uf', 'cargo', 'whatsapp'].forEach(trackFieldComplete);
+        }
+
+        form.addEventListener('focusin', function (event) {
+          trackFormStart(event.target);
+        });
+        form.addEventListener('input', function (event) {
+          trackFormStart(event.target);
+          if (event.target && event.target.name === 'whatsapp') {
+            trackFieldComplete('whatsapp');
+          }
+        });
+        form.addEventListener('focusout', function (event) {
+          if (event.target && event.target.name) trackFieldComplete(event.target.name);
+        });
+        form.addEventListener('change', function (event) {
+          trackFormStart(event.target);
+          if (event.target && event.target.name) trackFieldComplete(event.target.name);
+        });
+
+        var downloadLink = document.getElementById('downloadEbook');
+        if (downloadLink) {
+          downloadLink.addEventListener('click', function () {
+            trackFormEvent('download_ebook', { method: 'pdf' });
+          });
+        }
+
+        // Máscara leve de WhatsApp brasileiro.
+        whatsapp.addEventListener('input', function () {
+          var digits = whatsapp.value.replace(/\D/g, '').slice(0, 11);
+          var formatted = digits;
+          if (digits.length > 2) formatted = '(' + digits.slice(0, 2) + ') ' + digits.slice(2);
+          if (digits.length > 7) {
+            var cut = digits.length > 10 ? 7 : 6;
+            formatted = '(' + digits.slice(0, 2) + ') ' + digits.slice(2, cut) + '-' + digits.slice(cut);
+          }
+          whatsapp.value = formatted;
+        });
+
+        function setInvalid(name, invalid) {
+          var field = form.querySelector('[data-field="' + name + '"]');
+          if (field) field.classList.toggle('invalid', invalid);
+          return !invalid;
+        }
+
+        function origem() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var partes = [];
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (chave) {
+              var valor = params.get(chave);
+              if (valor) partes.push(valor);
+            });
+            return partes.join(' / ');
+          } catch (error) {
+            return '';
+          }
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          result.classList.remove('show');
+
+          var nome = document.getElementById('nome').value.trim();
+          var cidade = document.getElementById('cidade').value.trim();
+          var uf = document.getElementById('uf').value;
+          var cargo = document.getElementById('cargo').value;
+          var foneDigits = whatsapp.value.replace(/\D/g, '');
+
+          var ok = true;
+          ok = setInvalid('nome', nome.split(/\s+/).filter(Boolean).length < 2) && ok;
+          ok = setInvalid('cidade', cidade.length < 2) && ok;
+          ok = setInvalid('uf', !uf) && ok;
+          ok = setInvalid('cargo', !cargo) && ok;
+          ok = setInvalid('whatsapp', foneDigits.length < 10) && ok;
+
+          var consentOk = consent.checked;
+          consentLabel.classList.toggle('invalid', !consentOk);
+          consentError.classList.toggle('show', !consentOk);
+          ok = consentOk && ok;
+
+          trackCompletedFields();
+
+          if (!ok) {
+            var invalidFields = [];
+            if (nome.split(/\s+/).filter(Boolean).length < 2) invalidFields.push('nome');
+            if (cidade.length < 2) invalidFields.push('cidade');
+            if (!uf) invalidFields.push('uf');
+            if (!cargo) invalidFields.push('cargo');
+            if (foneDigits.length < 10) invalidFields.push('whatsapp');
+            if (!consentOk) invalidFields.push('consentimento');
+            trackFormEvent('form_error', {
+              invalid_fields: invalidFields.join(','),
+              error_count: invalidFields.length
+            });
+            var firstInvalid = form.querySelector('.field.invalid input, .field.invalid select, .consent.invalid input');
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+
+          var de = origem();
+          var msg = 'Olá, Paulo. Quero baixar o e-book gratuito "Cabeça Fria no Mandato".\n\n' +
+            'Nome: ' + nome + '\n' +
+            'Cidade/UF: ' + cidade + '/' + uf + '\n' +
+            'Cargo: ' + cargo + '\n' +
+            'WhatsApp: ' + whatsapp.value +
+            (de ? '\nOrigem: ' + de : '') +
+            '\n\nAutorizo o contato por WhatsApp para envio do e-book e de conteúdos da série Cabeça Fria (LGPD).';
+          var whatsUrl = 'https://wa.me/5516981442806?text=' + encodeURIComponent(msg);
+
+          var whatsLink = document.getElementById('sendByWhats');
+          if (whatsLink) whatsLink.href = whatsUrl;
+
+          if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', {
+              method: 'whatsapp',
+              cargo: cargo,
+              uf: uf,
+              origem: de || 'direto',
+              form_location: formLocation,
+              page: 'ebook'
+            });
+          }
+
+          result.classList.add('show');
+          window.open(whatsUrl, '_blank', 'noopener');
+          result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Limpa o erro ao corrigir o campo.
+        form.addEventListener('input', function (event) {
+          var field = event.target.closest ? event.target.closest('[data-field]') : null;
+          if (field) field.classList.remove('invalid');
+          if (event.target === consent && consent.checked) {
+            consentLabel.classList.remove('invalid');
+            consentError.classList.remove('show');
+          }
+        });
+        form.addEventListener('change', function (event) {
+          var field = event.target.closest ? event.target.closest('[data-field]') : null;
+          if (field) field.classList.remove('invalid');
+        });
+      })();
+    </script>
+  </body>
+</html>

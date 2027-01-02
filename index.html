@@ -27,13 +27,14 @@
           eventName = 'click_kit';
         } else if (url.hostname === 'hotm.io' && url.pathname === '/campeaodevotos') {
           eventName = 'click_campeao';
-        } else if (url.pathname === '/ebook-cabeca-fria-no-mandato.pdf') {
+        } else if (url.pathname === '/ebook' || url.pathname === '/ebook.html' || url.pathname === '/ebook-cabeca-fria-no-mandato.pdf') {
           eventName = 'click_ebook';
         }
 
         if (eventName) {
           gtag('event', eventName, {
-            link_url: link.href,
+            // Sem a query do wa.me: a mensagem pronta pode conter dados do lead.
+            link_url: url.hostname === 'wa.me' ? url.origin + url.pathname : link.href,
             link_text: (link.textContent || '').replace(/\s+/g, ' ').trim()
           });
         }
@@ -888,14 +889,14 @@
               </ul>
 
               <p style="margin:28px 0 0;">
-                <a class="btn btn-coral" href="/ebook-cabeca-fria-no-mandato.pdf" download>Baixar o e-book gratuito (PDF)</a>
+                <a class="btn btn-coral" href="/ebook">Quero o e-book gratuito</a>
               </p>
-              <p style="margin:10px 0 0; font-size:.95rem;">Prefere receber com acompanhamento? Preencha o formulário nesta página e a equipe envia para você.</p>
+              <p style="margin:10px 0 0; font-size:.95rem;">Preencha nome, cidade, cargo e WhatsApp — no formulário desta página ou na página do e-book — e baixe na hora.</p>
             </div>
 
             <div class="form-card">
               <h3>Receber o e-book gratuito</h3>
-              <p class="form-sub">Preencha os dados abaixo para solicitar o material. Leva menos de um minuto.</p>
+              <p class="form-sub">Preencha os dados abaixo e baixe na hora. Leva menos de um minuto.</p>
               <form id="ebookForm" novalidate>
                 <div class="field" data-field="nome">
                   <label for="nome">Nome completo</label>
@@ -923,29 +924,37 @@
                     <span class="error">Selecione a UF.</span>
                   </div>
                 </div>
+                <div class="field" data-field="cargo">
+                  <label for="cargo">Cargo</label>
+                  <select id="cargo" name="cargo" required>
+                    <option value="">Selecione seu cargo</option>
+                    <option>Prefeito(a) em mandato</option>
+                    <option>Vice-prefeito(a)</option>
+                    <option>Vereador(a)</option>
+                    <option>Pré-candidato(a)</option>
+                    <option>Equipe de gabinete</option>
+                    <option>Outro</option>
+                  </select>
+                  <span class="error">Selecione seu cargo.</span>
+                </div>
                 <div class="field" data-field="whatsapp">
                   <label for="whatsapp">WhatsApp (com DDD)</label>
                   <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required />
                   <span class="error">Informe um WhatsApp válido com DDD.</span>
                 </div>
-                <div class="field" data-field="email">
-                  <label for="email">E-mail</label>
-                  <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com.br" required />
-                  <span class="error">Informe um e-mail válido.</span>
-                </div>
                 <label class="consent" id="consentLabel" for="consentimento">
                   <input id="consentimento" name="consentimento" type="checkbox" required />
-                  <span>Autorizo o contato de Paulo Ricardo Bomfim e sua equipe por WhatsApp e e-mail para envio do e-book e de conteúdos relacionados à série Cabeça Fria, conforme a LGPD. Posso cancelar o recebimento a qualquer momento.</span>
+                  <span>Autorizo o contato de Paulo Ricardo Bomfim e sua equipe por WhatsApp para envio do e-book e de conteúdos relacionados à série Cabeça Fria, conforme a LGPD. Posso cancelar o recebimento a qualquer momento.</span>
                 </label>
                 <p class="consent-error" id="consentError">É preciso autorizar o contato para receber o e-book.</p>
-                <button type="submit" class="btn btn-coral">Quero receber o e-book</button>
+                <button type="submit" class="btn btn-coral">Enviar e liberar o e-book</button>
                 <p class="form-privacy">Seus dados são usados só para o envio do material e conteúdos relacionados. Nada de spam, nada de repasse a terceiros.</p>
                 <div class="form-result" id="formResult" role="status" aria-live="polite">
-                  <strong>Falta um toque para concluir.</strong>
-                  <p>Toque em um dos botões abaixo para enviar seus dados — já vão preenchidos, por e-mail ou pelo WhatsApp (16) 98144-2806 — e a equipe envia o e-book para você. Se preferir, chame no Instagram <a href="https://www.instagram.com/pauloricardobomfim" target="_blank" rel="noopener">@pauloricardobomfim</a>.</p>
+                  <strong>Pronto! Seu e-book está liberado.</strong>
+                  <p>Abrimos o WhatsApp com seus dados já preenchidos: toque em <strong>enviar</strong> por lá para concluir. Depois, baixe o material aqui:</p>
                   <div class="result-actions">
-                    <a class="btn btn-navy btn-small" id="sendByEmail" href="mailto:contato@pauloricardobomfim.com.br">Enviar meus dados por e-mail</a>
-                    <a class="btn btn-whats btn-small" id="sendByWhats" href="https://wa.me/5516981442806" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+                    <a class="btn btn-navy btn-small" id="downloadEbook" href="/ebook-cabeca-fria-no-mandato.pdf" download>Baixar o e-book agora</a>
+                    <a class="btn btn-whats btn-small" id="sendByWhats" href="https://wa.me/5516981442806" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
                   </div>
                 </div>
               </form>
@@ -1142,9 +1151,11 @@
 
     <script>
       (function () {
-        // Formulário do e-book: SEM backend. Valida e monta um e-mail
-        // preenchido para contato@pauloricardobomfim.com.br; o lead
-        // conclui com um toque. Nada é guardado (sem localStorage).
+        // Captação do e-book (site estático, sem backend): valida os dados,
+        // abre o WhatsApp da mentoria com a mensagem já preenchida (é lá que
+        // o lead chega e a conversa começa) e libera o download na mesma tela.
+        // Nada é guardado na página (sem localStorage). Nenhum dado pessoal
+        // vai para o Analytics — só cargo, UF e origem da visita.
         var form = document.getElementById('ebookForm');
         if (!form) return;
 
@@ -1153,6 +1164,94 @@
         var consentLabel = document.getElementById('consentLabel');
         var consentError = document.getElementById('consentError');
         var whatsapp = document.getElementById('whatsapp');
+
+        // Medição do funil de captação no GA4. Só nomes de campos e
+        // categorias (cargo/UF) são enviados; nenhum dado digitado pela
+        // pessoa (nome, cidade ou WhatsApp) vai para o Analytics.
+        var formLocation = 'home';
+        var formStarted = false;
+        var completedFields = {};
+
+        function origemCaptacao() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var partes = [];
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (chave) {
+              var valor = params.get(chave);
+              if (valor) partes.push(valor);
+            });
+            return partes.join(' / ') || 'direto';
+          } catch (error) {
+            return 'direto';
+          }
+        }
+
+        function trackFormEvent(eventName, params) {
+          if (typeof gtag !== 'function') return;
+          var payload = {
+            form_name: 'ebook_cabeca_fria',
+            form_location: formLocation,
+            origem: origemCaptacao()
+          };
+          Object.keys(params || {}).forEach(function (key) {
+            payload[key] = params[key];
+          });
+          gtag('event', eventName, payload);
+        }
+
+        function trackFormStart(target) {
+          if (formStarted || !target || !target.name) return;
+          if (['nome', 'cidade', 'uf', 'cargo', 'whatsapp', 'consentimento'].indexOf(target.name) === -1) return;
+          formStarted = true;
+          trackFormEvent('form_start', { first_field: target.name });
+        }
+
+        function fieldIsComplete(name) {
+          var el = document.getElementById(name);
+          if (!el) return false;
+          if (name === 'nome') return el.value.trim().split(/\s+/).filter(Boolean).length >= 2;
+          if (name === 'cidade') return el.value.trim().length >= 2;
+          if (name === 'whatsapp') return el.value.replace(/\D/g, '').length >= 10;
+          return !!el.value;
+        }
+
+        function trackFieldComplete(name) {
+          if (completedFields[name] || !fieldIsComplete(name)) return;
+          completedFields[name] = true;
+          var params = { field_name: name };
+          if (name === 'uf' || name === 'cargo') {
+            params.field_value = document.getElementById(name).value;
+          }
+          trackFormEvent('form_field_complete', params);
+        }
+
+        function trackCompletedFields() {
+          ['nome', 'cidade', 'uf', 'cargo', 'whatsapp'].forEach(trackFieldComplete);
+        }
+
+        form.addEventListener('focusin', function (event) {
+          trackFormStart(event.target);
+        });
+        form.addEventListener('input', function (event) {
+          trackFormStart(event.target);
+          if (event.target && event.target.name === 'whatsapp') {
+            trackFieldComplete('whatsapp');
+          }
+        });
+        form.addEventListener('focusout', function (event) {
+          if (event.target && event.target.name) trackFieldComplete(event.target.name);
+        });
+        form.addEventListener('change', function (event) {
+          trackFormStart(event.target);
+          if (event.target && event.target.name) trackFieldComplete(event.target.name);
+        });
+
+        var downloadLink = document.getElementById('downloadEbook');
+        if (downloadLink) {
+          downloadLink.addEventListener('click', function () {
+            trackFormEvent('download_ebook', { method: 'pdf' });
+          });
+        }
 
         // Máscara leve de WhatsApp brasileiro.
         whatsapp.addEventListener('input', function () {
@@ -1179,53 +1278,76 @@
           var nome = document.getElementById('nome').value.trim();
           var cidade = document.getElementById('cidade').value.trim();
           var uf = document.getElementById('uf').value;
+          var cargo = document.getElementById('cargo').value;
           var foneDigits = whatsapp.value.replace(/\D/g, '');
-          var email = document.getElementById('email').value.trim();
-          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 
           var ok = true;
-          ok = setInvalid('nome', nome.length < 2) && ok;
+          ok = setInvalid('nome', nome.split(/\s+/).filter(Boolean).length < 2) && ok;
           ok = setInvalid('cidade', cidade.length < 2) && ok;
           ok = setInvalid('uf', !uf) && ok;
+          ok = setInvalid('cargo', !cargo) && ok;
           ok = setInvalid('whatsapp', foneDigits.length < 10) && ok;
-          ok = setInvalid('email', !emailOk) && ok;
 
           var consentOk = consent.checked;
           consentLabel.classList.toggle('invalid', !consentOk);
           consentError.classList.toggle('show', !consentOk);
           ok = consentOk && ok;
 
+          trackCompletedFields();
+
           if (!ok) {
+            var invalidFields = [];
+            if (nome.split(/\s+/).filter(Boolean).length < 2) invalidFields.push('nome');
+            if (cidade.length < 2) invalidFields.push('cidade');
+            if (!uf) invalidFields.push('uf');
+            if (!cargo) invalidFields.push('cargo');
+            if (foneDigits.length < 10) invalidFields.push('whatsapp');
+            if (!consentOk) invalidFields.push('consentimento');
+            trackFormEvent('form_error', {
+              invalid_fields: invalidFields.join(','),
+              error_count: invalidFields.length
+            });
             var firstInvalid = form.querySelector('.field.invalid input, .field.invalid select, .consent.invalid input');
             if (firstInvalid) firstInvalid.focus();
             return;
           }
 
-          // Sem backend: monta um e-mail preenchido para o lead concluir
-          // o envio com um toque. Nada é guardado na página.
-          var sendLink = document.getElementById('sendByEmail');
-          if (sendLink) {
-            var subject = 'Quero o e-book Cabeça Fria no mandato';
-            var body = 'Olá, Paulo.\n\nQuero receber o e-book gratuito "Cabeça Fria no mandato".\n\n' +
-              'Nome: ' + nome + '\n' +
-              'Cidade/UF: ' + cidade + '/' + uf + '\n' +
-              'WhatsApp: ' + whatsapp.value + '\n' +
-              'E-mail: ' + email + '\n\n' +
-              'Autorizo o contato por WhatsApp e e-mail para envio do e-book e de conteúdos da série Cabeça Fria (LGPD).';
-            sendLink.href = 'mailto:contato@pauloricardobomfim.com.br?subject=' +
-              encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-          }
+          var de = '';
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var partes = [];
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (chave) {
+              var valor = params.get(chave);
+              if (valor) partes.push(valor);
+            });
+            de = partes.join(' / ');
+          } catch (error) {}
+
+          var whatsMsg = 'Olá, Paulo. Quero baixar o e-book gratuito "Cabeça Fria no Mandato".\n\n' +
+            'Nome: ' + nome + '\n' +
+            'Cidade/UF: ' + cidade + '/' + uf + '\n' +
+            'Cargo: ' + cargo + '\n' +
+            'WhatsApp: ' + whatsapp.value +
+            (de ? '\nOrigem: ' + de : '') +
+            '\n\nAutorizo o contato por WhatsApp para envio do e-book e de conteúdos da série Cabeça Fria (LGPD).';
+          var whatsUrl = 'https://wa.me/5516981442806?text=' + encodeURIComponent(whatsMsg);
+
           var whatsLink = document.getElementById('sendByWhats');
-          if (whatsLink) {
-            var whatsMsg = 'Olá, Paulo. Quero receber o e-book gratuito "Cabeça Fria no mandato".\n\n' +
-              'Nome: ' + nome + '\n' +
-              'Cidade/UF: ' + cidade + '/' + uf + '\n' +
-              'WhatsApp: ' + whatsapp.value + '\n' +
-              'E-mail: ' + email + '\n\n' +
-              'Autorizo o contato por WhatsApp e e-mail para envio do e-book e de conteúdos da série Cabeça Fria (LGPD).';
-            whatsLink.href = 'https://wa.me/5516981442806?text=' + encodeURIComponent(whatsMsg);
+          if (whatsLink) whatsLink.href = whatsUrl;
+
+          if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', {
+              method: 'whatsapp',
+              cargo: cargo,
+              uf: uf,
+              origem: de || 'direto',
+              form_location: formLocation,
+              page: 'home'
+            });
           }
+
           result.classList.add('show');
+          window.open(whatsUrl, '_blank', 'noopener');
           result.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
 
@@ -1237,6 +1359,10 @@
             consentLabel.classList.remove('invalid');
             consentError.classList.remove('show');
           }
+        });
+        form.addEventListener('change', function (event) {
+          var field = event.target.closest ? event.target.closest('[data-field]') : null;
+          if (field) field.classList.remove('invalid');
         });
       })();
     </script>
