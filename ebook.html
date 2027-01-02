@@ -21,9 +21,7 @@
         }
 
         var eventName = null;
-        if (url.pathname === '/ebook-cabeca-fria-no-mandato.pdf') {
-          eventName = 'click_ebook';
-        } else if (url.hostname === 'wa.me' && url.pathname.indexOf('/5516981442806') === 0) {
+        if (link.id !== 'receiveEbookWhats' && url.hostname === 'wa.me' && url.pathname.indexOf('/5516981442806') === 0) {
           eventName = 'click_whatsapp_mentoria';
         }
 
@@ -42,7 +40,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>E-book gratuito Cabeça Fria no Mandato — Paulo Ricardo Bomfim</title>
-    <meta name="description" content="Baixe grátis o e-book Cabeça Fria no Mandato: as decisões que derrubam um prefeito — e como tomar cada uma. Preencha nome, cidade, cargo e WhatsApp e baixe na hora." />
+    <meta name="description" content="Receba grátis no seu WhatsApp o e-book Cabeça Fria no Mandato: as decisões que derrubam um prefeito — e como tomar cada uma. Preencha nome, cidade, cargo e WhatsApp." />
     <link rel="canonical" href="https://pauloricardobomfim.com.br/ebook" />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
@@ -201,7 +199,7 @@
       </div>
 
       <h1>Prefeito não perde o mandato por falta de obra. Perde numa decisão de <span class="hot">cabeça quente</span>.</h1>
-      <p class="lead">Baixe grátis o e-book <strong>Cabeça Fria no Mandato</strong> — as decisões que derrubam um prefeito, e como tomar cada uma. Leitura de 20 minutos, direto ao ponto.</p>
+      <p class="lead">Receba grátis no seu WhatsApp o e-book <strong>Cabeça Fria no Mandato</strong> — as decisões que derrubam um prefeito, e como tomar cada uma. Leitura de 20 minutos, direto ao ponto.</p>
 
       <section class="inside" aria-labelledby="dentro-titulo">
         <h2 id="dentro-titulo">O que tem dentro</h2>
@@ -214,7 +212,7 @@
 
       <section class="form-card" aria-labelledby="form-titulo">
         <h2 id="form-titulo">Receber o e-book gratuito</h2>
-        <p class="form-sub">Preencha os dados abaixo e baixe na hora. Leva menos de um minuto.</p>
+        <p class="form-sub">Preencha os dados abaixo. O link do e-book vai para o seu WhatsApp. Leva menos de um minuto.</p>
 
         <form id="leadForm" novalidate>
           <div class="field" data-field="nome">
@@ -260,7 +258,7 @@
           <div class="field" data-field="whatsapp">
             <label for="whatsapp">WhatsApp (com DDD)</label>
             <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required />
-            <span class="error">Informe um WhatsApp válido com DDD.</span>
+            <span class="error">Informe um WhatsApp real, com DDD e 9 dígitos. O e-book vai para esse número.</span>
           </div>
 
           <label class="consent" id="consentLabel" for="consentimento">
@@ -270,19 +268,18 @@
           <p class="consent-error" id="consentError">É preciso autorizar o contato para receber o e-book.</p>
 
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <button type="submit" class="btn btn-coral" id="submitLead">Enviar e liberar o e-book</button>
-          <p class="form-privacy">Ao enviar, seus dados são registrados para a equipe liberar o material e entrar em contato. Nada de spam, nada de repasse a terceiros.</p>
+          <button type="submit" class="btn btn-coral" id="submitLead">Enviar e receber no WhatsApp</button>
+          <p class="form-privacy">Ao enviar, seus dados são registrados e o link do e-book é enviado para o seu WhatsApp depois da sua confirmação na conversa. Nada de spam, nada de repasse a terceiros.</p>
 
           <div class="result" id="formResult" role="status" aria-live="polite">
-            <strong>Dados recebidos! Seu e-book está liberado.</strong>
-            <p>Seu registro foi confirmado. Baixe o material aqui. Se quiser falar com a equipe, chame no WhatsApp:</p>
-            <a class="btn btn-navy" id="downloadEbook" href="/ebook-cabeca-fria-no-mandato.pdf" download>Baixar o e-book agora</a>
-            <a class="btn btn-whats" id="sendByWhats" href="https://wa.me/5516981442806" target="_blank" rel="noopener">Falar no WhatsApp (opcional)</a>
+            <strong>Dados recebidos! Falta só confirmar no WhatsApp.</strong>
+            <p>Seu e-book vai para o seu WhatsApp. Toque no botão, envie a mensagem que já vem pronta e receba o link por lá.</p>
+            <a class="btn btn-whats" id="receiveEbookWhats" href="https://wa.me/5516981442806" target="_blank" rel="noopener">Receber o e-book no meu WhatsApp</a>
           </div>
 
           <div class="result send-error" id="formSendError" role="alert">
             <strong>Não conseguimos registrar seus dados agora.</strong>
-            <p>Confira sua conexão e toque em <strong>Enviar e liberar o e-book</strong> de novo. Se continuar falhando, chame a equipe no WhatsApp <a href="https://wa.me/5516981442806" target="_blank" rel="noopener">(16) 98144-2806</a> que a gente resolve.</p>
+            <p>Confira sua conexão e toque em <strong>Enviar e receber no WhatsApp</strong> de novo. Se continuar falhando, chame a equipe no WhatsApp <a href="https://wa.me/5516981442806" target="_blank" rel="noopener">(16) 98144-2806</a> que a gente resolve.</p>
           </div>
         </form>
       </section>
@@ -296,9 +293,10 @@
 
     <script>
       (function () {
-        // Captação do e-book: valida os dados, REGISTRA o lead por e-mail
-        // (FlowForm -> grupopovus@gmail.com) e só libera o download depois
-        // da confirmação do registro. Sem confirmação, sem download.
+        // Captação do e-book: valida o WhatsApp, REGISTRA o lead por
+        // e-mail (FlowForm -> grupopovus@gmail.com) e só depois mostra o
+        // botão para a pessoa pedir o link pelo WhatsApp dela. Sem
+        // confirmação do registro, nenhum caminho para o e-book aparece.
         // Nada é guardado na página (sem localStorage). Nenhum dado pessoal
         // vai para o Analytics — só cargo, UF e origem da visita.
         var form = document.getElementById('leadForm');
@@ -351,12 +349,53 @@
           trackFormEvent('form_start', { first_field: target.name });
         }
 
+
+        // Validação forte de celular brasileiro: DDD real, 9 dígitos
+        // começando com 9 e sem sequências óbvias de número falso.
+        // Isto não prova posse do número; a prova é a mensagem que a
+        // pessoa envia do WhatsApp dela depois do registro.
+        function isValidBrazilianMobile(value) {
+          var digits = String(value || '').replace(/\D/g, '');
+          if (digits.length !== 11) return false;
+          var validDdds = [
+            '11','12','13','14','15','16','17','18','19',
+            '21','22','24','27','28',
+            '31','32','33','34','35','37','38',
+            '41','42','43','44','45','46','47','48','49',
+            '51','53','54','55',
+            '61','62','63','64','65','66','67','68','69',
+            '71','73','74','75','77','79',
+            '81','82','83','84','85','86','87','88','89',
+            '91','92','93','94','95','96','97','98','99'
+          ];
+          if (validDdds.indexOf(digits.slice(0, 2)) === -1) return false;
+          var subscriber = digits.slice(2);
+          if (subscriber.charAt(0) !== '9') return false;
+          if (/^(\d)\1{8}$/.test(subscriber)) return false;
+          if (/^9(\d)\1{7}$/.test(subscriber)) return false;
+          if (/^(\d\d)\1{3}\d$/.test(subscriber)) return false;
+          if ([
+            '900000000','911111111','922222222','933333333','944444444',
+            '955555555','966666666','977777777','988888888','999999999',
+            '912345678','923456789','987654321','998765432',
+            '901234567','909090909','989898989','987654321'
+          ].indexOf(subscriber) !== -1) return false;
+          var ascending = true;
+          var descending = true;
+          for (var i = 1; i < subscriber.length; i++) {
+            if (Number(subscriber.charAt(i)) !== Number(subscriber.charAt(i - 1)) + 1) ascending = false;
+            if (Number(subscriber.charAt(i)) !== Number(subscriber.charAt(i - 1)) - 1) descending = false;
+          }
+          if (ascending || descending) return false;
+          return true;
+        }
+
         function fieldIsComplete(name) {
           var el = document.getElementById(name);
           if (!el) return false;
           if (name === 'nome') return el.value.trim().split(/\s+/).filter(Boolean).length >= 2;
           if (name === 'cidade') return el.value.trim().length >= 2;
-          if (name === 'whatsapp') return el.value.replace(/\D/g, '').length >= 10;
+          if (name === 'whatsapp') return isValidBrazilianMobile(el.value);
           return !!el.value;
         }
 
@@ -391,21 +430,20 @@
           if (event.target && event.target.name) trackFieldComplete(event.target.name);
         });
 
-        var downloadLink = document.getElementById('downloadEbook');
-        if (downloadLink) {
-          downloadLink.addEventListener('click', function () {
-            trackFormEvent('download_ebook', { method: 'pdf' });
+        var receiveWhatsLink = document.getElementById('receiveEbookWhats');
+        if (receiveWhatsLink) {
+          receiveWhatsLink.addEventListener('click', function () {
+            trackFormEvent('click_whatsapp_ebook', { method: 'whatsapp_delivery' });
           });
         }
 
-        // Máscara leve de WhatsApp brasileiro.
+        // Máscara de celular brasileiro: (DDD) 9XXXX-XXXX.
         whatsapp.addEventListener('input', function () {
           var digits = whatsapp.value.replace(/\D/g, '').slice(0, 11);
           var formatted = digits;
           if (digits.length > 2) formatted = '(' + digits.slice(0, 2) + ') ' + digits.slice(2);
           if (digits.length > 7) {
-            var cut = digits.length > 10 ? 7 : 6;
-            formatted = '(' + digits.slice(0, 2) + ') ' + digits.slice(2, cut) + '-' + digits.slice(cut);
+            formatted = '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 7) + '-' + digits.slice(7);
           }
           whatsapp.value = formatted;
         });
@@ -440,14 +478,13 @@
           var cidade = document.getElementById('cidade').value.trim();
           var uf = document.getElementById('uf').value;
           var cargo = document.getElementById('cargo').value;
-          var foneDigits = whatsapp.value.replace(/\D/g, '');
 
           var ok = true;
           ok = setInvalid('nome', nome.split(/\s+/).filter(Boolean).length < 2) && ok;
           ok = setInvalid('cidade', cidade.length < 2) && ok;
           ok = setInvalid('uf', !uf) && ok;
           ok = setInvalid('cargo', !cargo) && ok;
-          ok = setInvalid('whatsapp', foneDigits.length < 10) && ok;
+          ok = setInvalid('whatsapp', !isValidBrazilianMobile(whatsapp.value)) && ok;
 
           var consentOk = consent.checked;
           consentLabel.classList.toggle('invalid', !consentOk);
@@ -462,7 +499,7 @@
             if (cidade.length < 2) invalidFields.push('cidade');
             if (!uf) invalidFields.push('uf');
             if (!cargo) invalidFields.push('cargo');
-            if (foneDigits.length < 10) invalidFields.push('whatsapp');
+            if (!isValidBrazilianMobile(whatsapp.value)) invalidFields.push('whatsapp');
             if (!consentOk) invalidFields.push('consentimento');
             trackFormEvent('form_error', {
               invalid_fields: invalidFields.join(','),
@@ -473,22 +510,22 @@
             return;
           }
 
-          // Registro do lead ANTES de liberar o download (correção de
-          // Paulo, 02/01/2027: o objetivo é conseguir o dado).
+          // Registro do lead ANTES de qualquer entrega (correção de
+          // Paulo, 02/01/2027: o objetivo é conseguir o dado válido).
           // POST para o FlowForm (modo genérico, sem cadastro nem
           // ativação), que envia o lead por e-mail para
           // grupopovus@gmail.com e responde {"success":true}.
-          // O download só aparece depois dessa confirmação.
+          // Só depois dessa confirmação aparece o botão de WhatsApp.
+          // A pessoa envia a mensagem do aparelho dela; é essa conversa
+          // que prova um número real e recebe o link do PDF na resposta.
           // Falha de rede ou resposta sem sucesso: nada é liberado.
           var de = origemCaptacao() === 'direto' ? '' : origemCaptacao();
-          var whatsMsg = 'Olá, Paulo. Baixei o e-book gratuito "Cabeça Fria no Mandato" e quero falar sobre a mentoria.\n\n' +
+          var whatsMsg = 'Olá, Paulo. Preenchi o formulário e quero receber o e-book gratuito "Cabeça Fria no Mandato" neste WhatsApp.\n\n' +
             'Nome: ' + nome + '\n' +
             'Cidade/UF: ' + cidade + '/' + uf + '\n' +
             'Você é: ' + cargo + '\n' +
             'WhatsApp: ' + whatsapp.value;
           var whatsUrl = 'https://wa.me/5516981442806?text=' + encodeURIComponent(whatsMsg);
-          var whatsLink = document.getElementById('sendByWhats');
-          if (whatsLink) whatsLink.href = whatsUrl;
 
           var submitBtn = document.getElementById('submitLead');
           var sendError = document.getElementById('formSendError');
@@ -505,6 +542,7 @@
             uf: uf,
             cargo: cargo,
             whatsapp: whatsapp.value,
+            status_whatsapp: 'formato válido; aguardando a mensagem enviada do WhatsApp da pessoa para confirmar o número',
             origem: de || 'direto',
             form_location: formLocation,
             pagina: window.location.href.split('?')[0],
@@ -541,6 +579,8 @@
                   page: formLocation === 'home' ? 'home' : 'ebook'
                 });
               }
+              var whatsLink = document.getElementById('receiveEbookWhats');
+              if (whatsLink) whatsLink.href = whatsUrl;
               if (submitBtn) submitBtn.textContent = 'Dados registrados';
               result.classList.add('show');
               result.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -552,7 +592,7 @@
               });
               if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Enviar e liberar o e-book';
+                submitBtn.textContent = 'Enviar e receber no WhatsApp';
               }
               if (sendError) {
                 sendError.classList.add('show');
