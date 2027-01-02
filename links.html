@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GLLBM360JR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GLLBM360JR');
+
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest ? event.target.closest('a[href]') : null;
+        if (!link) return;
+
+        var url;
+        try {
+          url = new URL(link.href);
+        } catch (error) {
+          return;
+        }
+
+        var eventName = null;
+        if (url.pathname === '/ebook-cabeca-fria-no-mandato.pdf') {
+          eventName = 'click_ebook';
+        } else if (url.hostname === 'wa.me' && url.pathname.indexOf('/5516981442806') === 0) {
+          eventName = 'click_whatsapp_mentoria';
+        } else if (url.hostname === 'hotm.io' && url.pathname === '/kitprecandidato2028') {
+          eventName = 'click_kit';
+        } else if (url.hostname === 'hotm.io' && url.pathname === '/campeaodevotos') {
+          eventName = 'click_campeao';
+        } else if (url.hostname === 'pauloricardobomfim.com.br' && url.pathname === '/') {
+          eventName = 'click_site';
+        }
+
+        if (eventName) {
+          gtag('event', eventName, {
+            link_url: link.href,
+            link_text: (link.textContent || '').replace(/\s+/g, ' ').trim(),
+            page: 'links'
+          });
+        }
+      });
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Paulo Ricardo Bomfim — Links</title>
+    <meta name="description" content="E-book gratuito Cabeça Fria no Mandato, Mentoria Cabeça Fria para prefeitos, Kit Pré-Candidato 2028 e Campeão de Votos. Consultor em campanhas eleitorais: ajuda prefeitos e candidatos a decidir bem sob pressão." />
+    <link rel="canonical" href="https://pauloricardobomfim.com.br/links" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Paulo Ricardo Bomfim" />
+    <meta property="og:title" content="Paulo Ricardo Bomfim — Links" />
+    <meta property="og:description" content="E-book gratuito Cabeça Fria no Mandato, Mentoria Cabeça Fria, Kit Pré-Candidato 2028 e Campeão de Votos." />
+    <meta property="og:url" content="https://pauloricardobomfim.com.br/links" />
+    <meta property="og:image" content="https://pauloricardobomfim.com.br/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Paulo Ricardo Bomfim — Links" />
+    <meta name="twitter:description" content="E-book gratuito Cabeça Fria no Mandato, Mentoria Cabeça Fria, Kit Pré-Candidato 2028 e Campeão de Votos." />
+    <meta name="twitter:image" content="https://pauloricardobomfim.com.br/og-image.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --navy-950: #050f24;
+        --navy-900: #0b2452;
+        --navy-800: #12306b;
+        --coral: #ff6b4a;
+        --yellow: #ffc72c;
+        --white: #ffffff;
+        --muted: #c3cee6;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: radial-gradient(120% 90% at 50% 0%, var(--navy-800) 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+        color: var(--white);
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      .wrap {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 40px 20px 48px;
+        text-align: center;
+      }
+      .photo {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--yellow);
+        display: block;
+        margin: 0 auto 18px;
+      }
+      h1 {
+        font-size: 1.65rem;
+        font-weight: 900;
+        line-height: 1.15;
+        margin: 0 0 8px;
+      }
+      .handle {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: .9rem;
+        color: var(--yellow);
+        margin: 0 0 14px;
+      }
+      .handle a { color: inherit; text-decoration: none; }
+      .tagline {
+        font-size: 1.02rem;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: 0 auto 30px;
+        max-width: 440px;
+      }
+      .links { display: grid; gap: 14px; }
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 18px 20px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 1.05rem;
+        line-height: 1.3;
+        transition: transform .12s ease, filter .12s ease;
+      }
+      .btn:active { transform: scale(.985); }
+      .btn small {
+        display: block;
+        font-weight: 600;
+        font-size: .88rem;
+        margin-top: 4px;
+        opacity: .85;
+      }
+      .btn-ebook { background: var(--coral); color: #2b0d06; }
+      .btn-mentoria { background: var(--yellow); color: var(--navy-950); }
+      .btn-white { background: var(--white); color: var(--navy-900); }
+      .btn-outline {
+        background: transparent;
+        color: var(--white);
+        border: 2px solid rgba(255,255,255,.45);
+      }
+      @media (hover: hover) {
+        .btn:hover { filter: brightness(1.06); }
+      }
+      .quote {
+        margin: 34px auto 0;
+        font-style: italic;
+        font-weight: 600;
+        color: var(--yellow);
+        font-size: 1rem;
+      }
+      footer {
+        margin-top: 26px;
+        font-size: .85rem;
+        color: var(--muted);
+      }
+      footer a { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <img class="photo" src="/paulo-ricardo-bomfim.jpg" alt="Paulo Ricardo Bomfim" width="128" height="128" />
+      <h1>Paulo Ricardo Bomfim</h1>
+      <p class="handle"><a href="https://www.instagram.com/pauloricardobomfim" target="_blank" rel="noopener">@pauloricardobomfim</a></p>
+      <p class="tagline">Consultor em campanhas eleitorais. Ajudo prefeitos e candidatos a decidir bem sob pressão.</p>
+
+      <nav class="links" aria-label="Links principais">
+        <a class="btn btn-ebook" href="/ebook-cabeca-fria-no-mandato.pdf" download>
+          E-book gratuito: Cabeça Fria no Mandato
+          <small>As decisões que derrubam um prefeito — e como tomar cada uma (PDF)</small>
+        </a>
+        <a class="btn btn-mentoria" href="https://wa.me/5516981442806?text=Ol%C3%A1%2C%20Paulo.%20Quero%20conhecer%20a%20Mentoria%20Cabe%C3%A7a%20Fria." target="_blank" rel="noopener">
+          Mentoria Cabeça Fria
+          <small>Para prefeitos em mandato · conversa pelo WhatsApp</small>
+        </a>
+        <a class="btn btn-white" href="https://hotm.io/kitprecandidato2028" target="_blank" rel="noopener">
+          Kit Pré-Candidato 2028 — R$ 27
+          <small>O primeiro passo para quem pensa em disputar 2028</small>
+        </a>
+        <a class="btn btn-white" href="https://hotm.io/campeaodevotos" target="_blank" rel="noopener">
+          Campeão de Votos — R$ 197
+          <small>Curso completo de campanha eleitoral</small>
+        </a>
+        <a class="btn btn-outline" href="https://pauloricardobomfim.com.br/">
+          Site completo
+          <small>pauloricardobomfim.com.br</small>
+        </a>
+      </nav>
+
+      <p class="quote">“Quem decide no impulso, paga na urna.”</p>
+      <footer>
+        <a href="mailto:contato@pauloricardobomfim.com.br">contato@pauloricardobomfim.com.br</a>
+      </footer>
+    </main>
+  </body>
+</html>
